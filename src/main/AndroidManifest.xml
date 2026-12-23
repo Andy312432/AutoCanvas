@@ -1,20 +1,42 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-<uses-permission android:name="androidx.car.app.ACCESS_SURFACE"/><uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES"/><queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent><package android:name="tw.com.ainvest.outpack"/><provider android:authorities="androidx.car.app.connection"/></queries>
-<application android:label="神盾助手" android:icon="@android:drawable/ic_menu_compass" android:allowBackup="false">
-<meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/auto"/>
-<meta-data android:name="androidx.car.app.minCarApiLevel" android:value="1"/>
-<service android:name=".Reader" android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-<intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
-<meta-data android:name="android.accessibilityservice" android:resource="@xml/reader"/>
-</service>
-<activity android:name=".Main" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
-<service android:name=".Car" android:exported="true">
-<intent-filter><action android:name="androidx.car.app.CarAppService"/><category android:name="androidx.car.app.category.NAVIGATION"/></intent-filter>
-</service>
-<service android:name=".Voice" android:label="神盾播報" android:exported="true"><intent-filter><action android:name="android.media.browse.MediaBrowserService"/></intent-filter></service><provider android:name=".Art" android:authorities="tw.local.aegisaa.art" android:exported="true"/>
-<receiver android:name=".Widget" android:label="神盾畫面" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/></receiver>
-</application></manifest>
-
-
-
-
+    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE"/>
+    <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES"/>
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+        <intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>
+        <provider android:authorities="androidx.car.app.connection"/>
+    </queries>
+    <application android:label="AutoCanvas" android:icon="@drawable/mark"
+        android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false">
+        <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/auto"/>
+        <meta-data android:name="androidx.car.app.minCarApiLevel" android:value="5"/>
+        <service android:name="tw.local.aegisaa.Reader" android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/reader"/>
+        </service>
+        <activity android:name=".Main" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service android:name=".Car" android:exported="true">
+            <intent-filter>
+                <action android:name="androidx.car.app.CarAppService"/>
+                <category android:name="androidx.car.app.category.NAVIGATION"/>
+            </intent-filter>
+        </service>
+        <service android:name=".Voice" android:label="AutoCanvas 播報" android:exported="true">
+            <intent-filter><action android:name="android.media.browse.MediaBrowserService"/></intent-filter>
+        </service>
+        <provider android:name=".Art" android:authorities="${applicationId}.art" android:exported="true"/>
+        <receiver android:name=".Widget" android:label="AutoCanvas" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+        </receiver>
+    </application>
+</manifest>

@@ -1,17 +1,29 @@
 plugins { id 'com.android.application' version '8.11.1' }
-layout.buildDirectory.set(file('out7'))
 android {
- namespace 'tw.local.aegisaa'
- compileSdk 36
- buildTypes { release { signingConfig signingConfigs.debug; debuggable false } }
- defaultConfig { minSdk 29; targetSdk 35; versionCode 7; versionName "0.7" }
+    namespace 'io.github.andy312432.autocanvas'
+    compileSdk 36
+    defaultConfig {
+        // Retain the original ID so existing installs can be upgraded in place.
+        applicationId 'tw.local.aegisaa'
+        minSdk 34
+        targetSdk 35
+        versionCode 8
+        versionName "0.8.0"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        release {
+            debuggable false
+            if (project.hasProperty('localUpgrade')) signingConfig signingConfigs.debug
+        }
+    }
 }
-dependencies { implementation "androidx.car.app:app-projected:1.7.0" }
-dependencies { implementation "androidx.car.app:app:1.7.0"; implementation "androidx.lifecycle:lifecycle-livedata:2.8.7" }
-
-
-
-
-
-
-
+dependencies {
+    implementation 'androidx.car.app:app:1.7.0'
+    implementation 'androidx.car.app:app-projected:1.7.0'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.8.7'
+    testImplementation 'junit:junit:4.13.2'
+}

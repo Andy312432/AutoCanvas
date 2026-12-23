@@ -1,1 +1,5 @@
-<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android" android:packageNames="tw.com.ainvest.outpack" android:accessibilityEventTypes="typeWindowStateChanged" android:accessibilityFeedbackType="feedbackGeneric" android:canRetrieveWindowContent="false"/>
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:packageNames="tw.local.aegisaa"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRetrieveWindowContent="false"/>
